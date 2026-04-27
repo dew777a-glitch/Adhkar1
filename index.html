@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أذكار المسلم في اليوم — للطباعة</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Lateef:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #2e2e2e; font-family: 'Amiri', serif; direction: rtl; }
+
+.print-btn {
+  display: block; margin: 20px auto 8px; padding: 12px 38px;
+  background: #1a4d26; color: #E8C97A; border: 2px solid #C9A84C;
+  border-radius: 8px; font-family: 'Amiri', serif; font-size: 1.1rem; cursor: pointer;
+}
+.hint { text-align:center; color:#bbb; font-family:'Amiri',serif; font-size:0.88rem; margin-bottom:16px; }
+
+/* ── A4 exact size ── */
+.page {
+  width: 210mm;
+  height: 297mm;          /* FIXED height forces content to fit */
+  margin: 0 auto 16px;
+  background: #fff;
+  box-shadow: 0 4px 24px rgba(0,0,0,.5);
+  position: relative;
+  overflow: hidden;       /* clips overflow — forces us to fit */
+}
+
+/* Decorative border */
+.pb { position:absolute; inset:5mm; border:1.2px solid #C9A84C; pointer-events:none; z-index:10; }
+.pb::before { content:''; position:absolute; inset:2.5px; border:0.4px solid rgba(201,168,76,.3); }
+.c { position:absolute; width:9mm; height:9mm; border-color:#8B6914; border-style:solid; z-index:11; }
+.c-tl { top:4mm; right:4mm; border-width:1.5px 0 0 1.5px; }
+.c-tr { top:4mm; left:4mm;  border-width:1.5px 1.5px 0 0; }
+.c-bl { bottom:4mm; right:4mm; border-width:0 0 1.5px 1.5px; }
+.c-br { bottom:4mm; left:4mm;  border-width:0 1.5px 1.5px 0; }
+.page-bg { position:absolute; inset:0; background:radial-gradient(circle at 20% 20%,rgba(201,168,76,.03),transparent 45%),radial-gradient(circle at 80% 80%,rgba(26,77,38,.03),transparent 45%); pointer-events:none; }
+
+/* Inner padding */
+.pi {
+  padding: 9.5mm 10mm 7mm 10mm;
+  height: 297mm;
+  position: relative; z-index:5;
+  display: flex; flex-direction: column;
+}
+
+.page-num { text-align:center; font-size:6.5pt; color:#999; margin-top:auto; padding-top:2mm; font-family:'Amiri',serif; }
+
+/* ── Page header ── */
+.ph { text-align:center; border-bottom:1.2px solid #C9A84C; padding-bottom:2.5mm; margin-bottom:2.5mm; flex-shrink:0; }
+.bsm { font-family:'Lateef',serif; font-size:12.5pt; color:#1a4d26; display:block; line-height:1.3; }
+.ptitle { font-family:'Lateef',serif; font-size:17pt; color:#0d1a0f; font-weight:700; display:block; line-height:1.1; }
+.psub { font-size:7.5pt; color:#666; margin-top:.8mm; display:block; }
+.orn { display:flex; align-items:center; justify-content:center; gap:5mm; margin-top:2mm; }
+.ol { flex:1; height:.8px; max-width:35mm; background:linear-gradient(90deg,transparent,#C9A84C,transparent); }
+.od { width:3.5px; height:3.5px; background:#C9A84C; transform:rotate(45deg); flex-shrink:0; }
+
+/* ── Section headings ── */
+.sh { display:flex; align-items:center; gap:2.5mm; margin:2mm 0 1.5mm; padding:1.5mm 3mm; border-radius:3px; flex-shrink:0; }
+.sh .si { font-size:9pt; flex-shrink:0; }
+.sh h2 { font-family:'Lateef',serif; font-size:10.5pt; font-weight:700; line-height:1; }
+
+.ss  { background:#eaf4eb; border-right:3px solid #1a6b2e; } .ss h2  { color:#1a4d26; }
+.sm  { background:#fffbea; border-right:3px solid #b07800; } .sm h2  { color:#7a5500; }
+.ssl { background:#eef0fa; border-right:3px solid #3a4a8a; } .ssl h2 { color:#2a3570; }
+.sho { background:#fef3e8; border-right:3px solid #b05a00; } .sho h2 { color:#7a3a00; }
+.sfo { background:#f3faf3; border-right:3px solid #2e8b57; } .sfo h2 { color:#1a5c38; }
+.sbt { background:#f0f4ff; border-right:3px solid #4a5a9a; } .sbt h2 { color:#2a3a7a; }
+
+/* ── Dhikr list ── */
+.dl { margin:0; padding:0; list-style:none; }
+.di { display:flex; gap:2mm; align-items:flex-start; padding:1.2mm 1.5mm 1.2mm 0; border-bottom:.4px dashed #ddd; page-break-inside:avoid; }
+.di:last-child { border-bottom:none; }
+
+.dn { flex-shrink:0; width:4.8mm; height:4.8mm; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:5.5pt; font-weight:700; margin-top:1.2mm; color:#fff; }
+.ss  .dn { background:#1a6b2e; } .sm  .dn { background:#b07800; }
+.ssl .dn { background:#3a4a8a; } .sho .dn { background:#b05a00; }
+.sfo .dn { background:#2e8b57; } .sbt .dn { background:#4a5a9a; }
+
+.db { flex:1; }
+.da { font-family:'Lateef',serif; font-size:10.5pt; line-height:1.75; color:#111; display:block; }
+.dm { display:flex; gap:2mm; align-items:center; flex-wrap:wrap; margin-top:.5mm; }
+
+.bs { font-size:5.8pt; color:#fff; padding:0.5px 4px; border-radius:2px; font-family:'Amiri',serif; }
+.ss  .bs { background:#1a6b2e; } .sm  .bs { background:#b07800; }
+.ssl .bs { background:#3a4a8a; } .sho .bs { background:#b05a00; }
+.sfo .bs { background:#2e8b57; } .sbt .bs { background:#4a5a9a; }
+
+.br { font-size:5.8pt; color:#555; background:#f0f0f0; padding:.5px 4px; border-radius:2px; font-family:'Amiri',serif; }
+.be { font-size:5.8pt; color:#7a5500; background:#fef8e0; border:.4px solid #C9A84C; padding:.5px 5px; border-radius:2px; font-family:'Amiri',serif; }
+
+.df { font-size:6.5pt; color:#555; font-style:italic; line-height:1.45; margin-top:.5mm; padding-right:2.5mm; border-right:1.5px solid #C9A84C; }
+
+/* ── Layouts ── */
+.c2 { display:grid; grid-template-columns:1fr 1fr; gap:3.5mm; }
+.c3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:3mm; }
+
+/* ── Divider ── */
+.div { height:.8px; background:linear-gradient(90deg,transparent,#C9A84C50,transparent); margin:2mm 0; flex-shrink:0; }
+
+/* ── Ayah & footer ── */
+.aq { background:#f8f4e8; border:.8px solid #C9A84C; border-radius:4px; padding:1.8mm 3mm; text-align:center; margin:1.8mm 0; flex-shrink:0; }
+.aq .at { font-family:'Lateef',serif; font-size:10pt; color:#1a4d26; line-height:1.8; display:block; }
+.aq .ar { font-size:6.5pt; color:#777; margin-top:.3mm; display:block; }
+
+.fh { background:#1a4d26; color:#E8C97A; text-align:center; padding:2mm 5mm; margin-top:2mm; border-radius:4px; flex-shrink:0; }
+.fh .ft { font-family:'Lateef',serif; font-size:10pt; line-height:1.75; display:block; }
+.fh .fr { font-size:6.5pt; color:#d4b86a; margin-top:.5mm; display:block; }
+
+/* ── PRINT ── */
+@media print {
+  body { background:#fff !important; }
+  .print-btn, .hint { display:none !important; }
+  .page { margin:0; box-shadow:none; page-break-after:always; }
+  .page:last-child { page-break-after:auto; }
+  @page { size:A4; margin:0; }
+}
+</style>
+</head>
+<body>
+
+<button class="print-btn" onclick="window.print()">🖨️ طباعة الصفحتين</button>
+<p class="hint">⚙️ A4 — فعّل «طباعة الخلفيات» للألوان — تأكد أن الهامش = صفر في إعدادات الطباعة</p>
+
+
+<!-- ══════════ صفحة ١ ══════════ -->
+<div class="page">
+  <div class="page-bg"></div><div class="pb"></div>
+  <div class="c c-tl"></div><div class="c c-tr"></div>
+  <div class="c c-bl"></div><div class="c c-br"></div>
+  <div class="pi">
+
+    <!-- الرأس -->
+    <div class="ph">
+      <span class="bsm">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</span>
+      <span class="ptitle">أذكار المسلم في اليوم</span>
+      <span class="psub">الصفحة الأولى: أذكار الصلاة • أذكار الصباح والمساء</span>
+      <div class="orn"><div class="ol"></div><div class="od"></div><div class="od"></div><div class="od"></div><div class="ol"></div></div>
+    </div>
+
+    <!-- أذكار الصلاة -->
+    <div class="sh ss"><span class="si">🕌</span><h2>أذكار بعد الصلاة المكتوبة</h2></div>
+    <div class="c2">
+      <ul class="dl ss">
+        <li class="di"><div class="dn">١</div><div class="db">
+          <span class="da">أَسْتَغْفِرُ اللَّهَ</span>
+          <div class="dm"><span class="bs">مسلم</span><span class="br">٣ مرات</span></div>
+        </div></li>
+        <li class="di"><div class="dn">٢</div><div class="db">
+          <span class="da">اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ</span>
+          <div class="dm"><span class="bs">مسلم</span><span class="br">مرة</span></div>
+        </div></li>
+        <li class="di"><div class="dn">٣</div><div class="db">
+          <span class="da">سُبْحَانَ اللَّهِ — الْحَمْدُ لِلَّهِ — اللَّهُ أَكْبَرُ</span>
+          <div class="dm"><span class="bs">متفق عليه</span><span class="br">٣٣ — ٣٣ — ٣٣</span></div>
+          <p class="df">وتمام المئة: لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ... — «غُفِرَتْ خَطَايَاهُ وَلَوْ كَانَتْ مِثْلَ زَبَدِ الْبَحْرِ»</p>
+        </div></li>
+        <li class="di"><div class="dn">٤</div><div class="db">
+          <span class="da">﴿اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾</span>
+          <div class="dm"><span class="bs">النسائي</span><span class="br">آية الكرسي — دبر كل صلاة</span></div>
+          <p class="df">«لَمْ يَمْنَعْهُ مِنْ دُخُولِ الْجَنَّةِ إِلَّا أَنْ يَمُوتَ»</p>
+        </div></li>
+      </ul>
+      <ul class="dl ss">
+        <li class="di"><div class="dn">٥</div><div class="db">
+          <span class="da">لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، اللَّهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ، وَلَا مُعْطِيَ لِمَا مَنَعْتَ، وَلَا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ</span>
+          <div class="dm"><span class="bs">متفق عليه</span><span class="br">دبر كل صلاة</span></div>
+          <p class="df">العطاء والمنع بيد الله وحده</p>
+        </div></li>
+        <li class="di"><div class="dn">٦</div><div class="db">
+          <span class="da">لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَلَا نَعْبُدُ إِلَّا إِيَّاهُ، لَهُ النِّعْمَةُ وَلَهُ الْفَضْلُ وَلَهُ الثَّنَاءُ الْحَسَنُ، لَا إِلَهَ إِلَّا اللَّهُ مُخْلِصِينَ لَهُ الدِّينَ وَلَوْ كَرِهَ الْكَافِرُونَ</span>
+          <div class="dm"><span class="bs">مسلم</span><span class="br">دبر كل صلاة</span></div>
+          <p class="df">من أجمع الأذكار وأعظمها نفعاً بعد الصلاة — ابن القيم</p>
+        </div></li>
+      </ul>
+    </div>
+
+    <div class="div"></div>
+
+    <!-- أذكار الصباح والمساء -->
+    <div class="sh sm"><span class="si">🌅</span><h2>أذكار الصباح والمساء — الصباح: بعد الفجر &nbsp;|&nbsp; المساء: بعد العصر</h2></div>
+    <div class="c2">
+      <ul class="dl sm">
+        <li class="di"><div class="dn">١</div><div class="db">
+          <span class="da">أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ</span>
+          <div class="dm"><span class="bs">أبو داود</span><span class="br">صباحاً</span><span class="be">🌙 مساءً: أَمْسَيْنَا وَأَمْسَى الْمُلْكُ…</span></div>
+        </div></li>
+        <li class="di"><div class="dn">٢</div><div class="db">
+          <span class="da">اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ</span>
+          <div class="dm"><span class="bs">الترمذي</span><span class="br">صباحاً</span><span class="be">🌙 مساءً: …وَإِلَيْكَ الْمَصِيرُ</span></div>
+        </div></li>
+        <li class="di"><div class="dn">٣</div><div class="db">
+          <span class="da">اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ لَكَ بِذَنْبِي، فَاغْفِرْ لِي؛ فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ</span>
+          <div class="dm"><span class="bs">البخاري</span><span class="br">سيّد الاستغفار — صباحاً ومساءً</span></div>
+          <p class="df">«مَنْ قَالَهَا مُوقِنًا فَمَاتَ مِنْ يَوْمِهِ فَهُوَ مِنْ أَهْلِ الْجَنَّةِ»</p>
+        </div></li>
+        <li class="di"><div class="dn">٤</div><div class="db">
+          <span class="da">اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ وَعَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ</span>
+          <div class="dm"><span class="bs">أبو داود</span><span class="br">٣ مرات صباحاً ومساءً</span></div>
+        </div></li>
+      </ul>
+      <ul class="dl sm">
+        <li class="di"><div class="dn">٥</div><div class="db">
+          <span class="da">بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ</span>
+          <div class="dm"><span class="bs">ابن ماجه</span><span class="br">٣ مرات صباحاً ومساءً</span></div>
+          <p class="df">لم يضرّه شيء حتى يمسي أو يصبح</p>
+        </div></li>
+        <li class="di"><div class="dn">٦</div><div class="db">
+          <span class="da">رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا</span>
+          <div class="dm"><span class="bs">أبو داود</span><span class="br">٣ مرات صباحاً ومساءً</span></div>
+          <p class="df">«حَقٌّ عَلَى اللَّهِ أَنْ يُرْضِيَهُ يَوْمَ الْقِيَامَةِ»</p>
+        </div></li>
+        <li class="di"><div class="dn">٧</div><div class="db">
+          <span class="da">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</span>
+          <div class="dm"><span class="bs">مسلم</span><span class="br">١٠٠ مرة صباحاً ومساءً</span></div>
+          <p class="df">«لَمْ يَأْتِ أَحَدٌ بِأَفْضَلَ مِمَّا جَاءَ بِهِ» — تُحطّ خطاياه ولو كزبد البحر</p>
+        </div></li>
+        <li class="di"><div class="dn">٨</div><div class="db">
+          <span class="da">أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ</span>
+          <div class="dm"><span class="bs">مسلم</span><span class="br">٣ مرات مساءً</span></div>
+          <p class="df">«لَمْ تَضُرَّهُ حُمَةٌ تِلْكَ اللَّيْلَةَ»</p>
+        </div></li>
+        <li class="di"><div class="dn">٩</div><div class="db">
+          <span class="da">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ عَدَدَ خَلْقِهِ، وَرِضَا نَفْسِهِ، وَزِنَةَ عَرْشِهِ، وَمِدَادَ كَلِمَاتِهِ</span>
+          <div class="dm"><span class="bs">مسلم</span><span class="br">٣ مرات صباحاً</span></div>
+          <p class="df">«لَوْ وُزِنَتْ بِمَا قُلْتِ مُنْذُ الْيَوْمِ لَوَزَنَتْهُنَّ»</p>
+        </div></li>
+      </ul>
+    </div>
+
+    <div class="fh">
+      <span class="ft">«خَيْرُ مَا قُلْتُ أَنَا وَالنَّبِيُّونَ مِنْ قَبْلِي: لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ»</span>
+      <span class="fr">رواه الترمذي وصححه الألباني</span>
+    </div>
+
+    <div class="page-num">— ١ —</div>
+  </div><!-- /pi -->
+</div>
+
+
+<!-- ══════════ صفحة ٢ ══════════ -->
+<div class="page">
+  <div class="page-bg"></div><div class="pb"></div>
+  <div class="c c-tl"></div><div class="c c-tr"></div>
+  <div class="c c-bl"></div><div class="c c-br"></div>
+  <div class="pi">
+
+    <!-- الرأس -->
+    <div class="ph">
+      <span class="bsm">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</span>
+      <span class="ptitle">أذكار المسلم في اليوم</span>
+      <span class="psub">الصفحة الثانية: أذكار النوم • الخروج من المنزل • الأكل والشرب • الخلاء</span>
+      <div class="orn"><div class="ol"></div><div class="od"></div><div class="od"></div><div class="od"></div><div class="ol"></div></div>
+    </div>
+
+    <!-- أذكار النوم -->
+    <div class="sh ssl"><span class="si">🌙</span><h2>أذكار النوم والاستيقاظ</h2></div>
+    <div class="c2">
+      <ul class="dl ssl">
+        <li class="di"><div class="dn">١</div><div class="db">
+          <span class="da">بِسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا</span>
+          <div class="dm"><span class="bs">البخاري</span><span class="br">عند النوم</span></div>
+        </div></li>
+        <li class="di"><div class="dn">٢</div><div class="db">
+          <span class="da">اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ</span>
+          <div class="dm"><span class="bs">أبو داود</span><span class="br">٣ مرات عند النوم</span></div>
+        </div></li>
+        <li class="di"><div class="dn">٣</div><div class="db">
+          <span class="da">بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي، وَبِكَ أَرْفَعُهُ، فَإِنْ أَمْسَكْتَ نَفْسِي فَارْحَمْهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ</span>
+          <div class="dm"><span class="bs">البخاري</span><span class="br">عند النوم</span></div>
+        </div></li>
+        <li class="di"><div class="dn">٦</div><div class="db">
+          <span class="da">الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ</span>
+          <div class="dm"><span class="bs">البخاري</span><span class="br">عند الاستيقاظ</span></div>
+        </div></li>
+      </ul>
+      <ul class="dl ssl">
+        <li class="di"><div class="dn">٤</div><div class="db">
+          <span class="da">سُبْحَانَ اللَّهِ — الْحَمْدُ لِلَّهِ — اللَّهُ أَكْبَرُ</span>
+          <div class="dm"><span class="bs">متفق عليه</span><span class="br">٣٣ — ٣٣ — ٣٤ عند النوم</span></div>
+          <p class="df">تسبيح فاطمة — «هو خَيرٌ لَكُما مِمَّا سَأَلتُما»</p>
+        </div></li>
+        <li class="di"><div class="dn">٥</div><div class="db">
+          <span class="da">قُلْ هُوَ اللَّهُ أَحَدٌ — قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ — قُلْ أَعُوذُ بِرَبِّ النَّاسِ</span>
+          <div class="dm"><span class="bs">البخاري</span><span class="br">٣ مرات — ينفث في كفيه ويمسح جسده</span></div>
+          <p class="df">حفظٌ من كل شر وسحر وحسد</p>
+        </div></li>
+      </ul>
+    </div>
+
+    <div class="div"></div>
+
+    <!-- ثلاثة أقسام -->
+    <div class="c3">
+
+      <!-- الخروج -->
+      <div>
+        <div class="sh sho"><span class="si">🚪</span><h2>أذكار الخروج من المنزل</h2></div>
+        <ul class="dl sho">
+          <li class="di"><div class="dn">١</div><div class="db">
+            <span class="da">بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ</span>
+            <div class="dm"><span class="bs">الترمذي</span><span class="br">عند الخروج</span></div>
+            <p class="df">«هُدِيتَ وكُفِيتَ ووُقِيتَ» وتتنحّى الشياطين</p>
+          </div></li>
+          <li class="di"><div class="dn">٢</div><div class="db">
+            <span class="da">اللَّهُمَّ إِنِّي أَعُوذُ بِكَ أَنْ أَضِلَّ أَوْ أُضَلَّ، أَوْ أَزِلَّ أَوْ أُزَلَّ، أَوْ أَظْلِمَ أَوْ أُظْلَمَ، أَوْ أَجْهَلَ أَوْ يُجْهَلَ عَلَيَّ</span>
+            <div class="dm"><span class="bs">أبو داود</span><span class="br">عند الخروج</span></div>
+          </div></li>
+          <li class="di"><div class="dn">٣</div><div class="db">
+            <span class="da">اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ الْمَوْلِجِ وَخَيْرَ الْمَخْرَجِ، بِسْمِ اللَّهِ وَلَجْنَا، وَبِسْمِ اللَّهِ خَرَجْنَا، وَعَلَى اللَّهِ رَبِّنَا تَوَكَّلْنَا</span>
+            <div class="dm"><span class="bs">أبو داود</span><span class="br">دخولاً وخروجاً</span></div>
+          </div></li>
+          <li class="di"><div class="dn">٤</div><div class="db">
+            <span class="da">بِسْمِ اللَّهِ وَلَجْنَا، وَبِسْمِ اللَّهِ خَرَجْنَا، وَعَلَى رَبِّنَا تَوَكَّلْنَا</span>
+            <div class="dm"><span class="bs">أبو داود</span><span class="br">عند الدخول</span></div>
+          </div></li>
+        </ul>
+      </div>
+
+      <!-- الأكل -->
+      <div>
+        <div class="sh sfo"><span class="si">🍽️</span><h2>أذكار الأكل والشرب</h2></div>
+        <ul class="dl sfo">
+          <li class="di"><div class="dn">١</div><div class="db">
+            <span class="da">بِسْمِ اللَّهِ</span>
+            <div class="dm"><span class="bs">متفق عليه</span><span class="br">قبل الأكل</span></div>
+            <p class="df">يطرد الشيطان ويُبارك في الطعام</p>
+          </div></li>
+          <li class="di"><div class="dn">٢</div><div class="db">
+            <span class="da">بِسْمِ اللَّهِ أَوَّلَهُ وَآخِرَهُ</span>
+            <div class="dm"><span class="bs">أبو داود</span><span class="br">إن نسي في البداية</span></div>
+          </div></li>
+          <li class="di"><div class="dn">٣</div><div class="db">
+            <span class="da">الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ</span>
+            <div class="dm"><span class="bs">الترمذي</span><span class="br">بعد الأكل</span></div>
+            <p class="df">«غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ»</p>
+          </div></li>
+        </ul>
+      </div>
+
+      <!-- الخلاء -->
+      <div>
+        <div class="sh sbt"><span class="si">🚿</span><h2>أذكار الخلاء</h2></div>
+        <ul class="dl sbt">
+          <li class="di"><div class="dn">١</div><div class="db">
+            <span class="da">بِسْمِ اللَّهِ — اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ</span>
+            <div class="dm"><span class="bs">متفق عليه</span><span class="br">قبل الدخول</span></div>
+            <p class="df">يجعل بين العبد والشياطين ستراً عند كشف العورة</p>
+          </div></li>
+          <li class="di"><div class="dn">٢</div><div class="db">
+            <span class="da">غُفْرَانَكَ</span>
+            <div class="dm"><span class="bs">أبو داود والترمذي</span><span class="br">عند الخروج</span></div>
+            <p class="df">كان النبي ﷺ يقولها إذا خرج من الخلاء — طلبٌ للمغفرة وشكرٌ على العافية</p>
+          </div></li>
+        </ul>
+      </div>
+
+    </div><!-- /c3 -->
+
+    <div class="div"></div>
+
+    <div class="aq">
+      <span class="at">﴿الَّذِينَ آمَنُوا وَلَمْ يَلْبِسُوا إِيمَانَهُم بِظُلْمٍ أُولَٰئِكَ لَهُمُ الْأَمْنُ وَهُم مُّهْتَدُونَ﴾</span>
+      <span class="ar">الأنعام: ٨٢ — والظلم هنا هو الشرك | قال ابن باز رحمه الله: «التوحيد هو أول الواجبات وأعظمها — ولا تنفع عبادة من أشرك»</span>
+    </div>
+
+    <div class="fh">
+      <span class="ft">«مَنْ قَالَ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ — مئةَ مرة في اليوم: كانت له عَدلَ عشرِ رقاب، وكُتِبَ له مئة حسنة، ومُحِيَ عنه مئة سيئة، وكان في حِرزٍ من الشيطان يومَه حتى يُمسي»</span>
+      <span class="fr">متفق عليه — البخاري ومسلم</span>
+    </div>
+
+    <div class="page-num">— ٢ — &nbsp;&nbsp; أذكار المسلم في اليوم — من صحيح البخاري ومسلم وأبي داود والترمذي والنسائي وابن ماجه</div>
+  </div><!-- /pi -->
+</div>
+
+<p class="hint" style="margin-bottom:24px;">عند الطباعة: تأكد من إلغاء تفعيل «رأس وتذييل الصفحة» في إعدادات الطباعة</p>
+
+</body>
+</html>
